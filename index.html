@@ -435,8 +435,7 @@ void main(){
   float seam=(1.-smoothstep(.002,.004+w,edge))*.004/(.004+w);
   vec3 paving=vec3(.692,.678,.65)+.13*fine+.047*mid+.053*wide+.038*(grain(floor(q/vec2(1.5,1.)+.5))-.5)-.3*seam;
   vec3 lawn=vec3(.34,.435,.193)+.13*wide+.11*mid+.19*fine;
-  vec2 path=abs(mat2(.905,.425,-.425,.905)*p);
-  float border=min(r-10.5,min(path.x,path.y)-1.45);
+  float border=r-10.5;
   vec3 groundColor=mix(paving,lawn,smoothstep(-w,w,border));
   groundColor*=.91+.09*clamp(sunlight.z*2.,0.,1.);
   vec3 dir=normalize(localP-vec3(0.,0.,1.76)-eye*cameraDist);
