@@ -14,7 +14,7 @@
 <button type="button" id="zoomHome" title="Drag to orbit · Click to reset zoom" aria-label="Drag to orbit or click to reset zoom"><svg width="21.75" height="20.25" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="14" r="9"/><path d="M22 9C26 10 29 12 29 14C29 20 1 20 1 14C1 12 4 10 8 9"/><path d="M13 15L17 18.5L13 22"/></svg></button>
 <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
 </div></div><div class="tools"><button id="reset">Reset view</button><label><input type="checkbox" id="shadows"> Gnomon ground shadow</label><label><input type="checkbox" id="fullShadow" checked> Entire instrument ground shadow</label><label title="Illustrated York panorama with reconstructed 3D landscaping"><input type="checkbox" id="campus" checked> York campus background</label><label><input type="checkbox" id="path"> Show light path in 3D</label><label><input type="checkbox" id="visitor" checked> 3D scale figure (1.65 m)</label><span id="viewhint" class="meta">Drag to orbit · Scroll to zoom</span></div></section>
-<aside><label for="date">Toronto date</label><div class="row"><input type="date" min="2007-01-01" max="2099-12-31" id="date" value="2026-09-16"><button type="button" id="now">Now</button></div><div class="pair"><label for="time">Civil time</label><b id="clock"></b></div><input id="time" min="0" max="1439" type="range" value="640"><div class="row"><button id="play">Play daylight</button><span class="meta" id="day"></span></div><div class="pair"><label for="angle">Handwheel</label><output id="reading"></output></div><input type="range" min="-270" max="270" step=".05" value="0" id="angle" aria-describedby="faceGuide"><p id="faceGuide"><strong>Turn the right face of the gnomon toward the sun from June 22 to Dec 21, and turn the left face of the gnomon toward the sun from Dec 22 to June 21.</strong></p><div class="row"><button id="align" class="primary">Auto-align</button><label><input id="track" type="checkbox" checked> Track Sun</label></div><div class="result"><span>Measured dial time</span><strong id="dial">—</strong><div id="activeLimit" class="meta"></div><p id="status" class="meta" aria-live="polite"></p></div><div class="meta" id="suninfo"></div></aside></div>
+<aside><label for="date">Toronto date</label><div class="row"><input type="date" min="2007-01-01" max="2099-12-31" id="date" value="2026-09-16"><button type="button" id="now">Now</button></div><div class="pair"><label for="time">Civil time</label><b id="clock"></b></div><input id="time" min="0" max="1439" type="range" value="640"><div class="row"><button id="play">Play daylight</button><select id="increment" aria-label="Playback increment" autocomplete="off" style="font:inherit;background:#fbfaf6;color:#2e352b;border:1px solid #b8b8aa;padding:6px;border-radius:6px"><option value="1">Increment: 1 min</option><option value="3">Increment: 3 min</option><option value="5">Increment: 5 min</option><option value="10">Increment: 10 min</option></select></div><div class="meta" id="day"></div><div class="pair"><label for="angle">Handwheel</label><output id="reading"></output></div><input type="range" min="-270" max="270" step=".05" value="0" id="angle" aria-describedby="faceGuide"><p id="faceGuide"><strong>Turn the right face of the gnomon toward the sun from June 22 to Dec 21, and turn the left face of the gnomon toward the sun from Dec 22 to June 21.</strong></p><div class="row"><button id="align" class="primary">Auto-align</button><label><input id="track" type="checkbox" checked> Track Sun</label></div><div class="result"><span>Measured dial time</span><strong id="dial">—</strong><div id="activeLimit" class="meta"></div><p id="status" class="meta" aria-live="polite"></p></div><div class="meta" id="suninfo"></div></aside></div>
 <section class="card strip"><h2>Time-band close-up</h2><div class="row"><label for="policy">Reading tolerance mode</label><select id="policy" autocomplete="off"><option value="auto" selected>Automatic</option><option value="manual">Manual</option></select><output id="limitValue" for="policy tolerance" aria-live="polite">Active tolerance</output></div><div id="manualRow" hidden><label for="tolerance" class="meta">Manual limit on each side of centre</label><input id="tolerance" type="range" min="0" max="50" step="1" value="5" aria-describedby="tolHelp"></div><p id="tolHelp" class="meta"></p><details id="scheduleHelp" class="meta"><summary>How the tolerance changes with the date</summary><p id="scheduleText"></p></details><canvas id="strip"></canvas><div class="key"><b>Read the time at the ring.</b> It marks the midpoint of the gold strip of sunlight. The width of that strip is measured along the time scale. Lighter bronze is open sunlight, dark brown is the gnomon’s shadow, and grey is shade from the frame. A dash (—) means no reading qualified.</div></section><details><summary>How to use the instrument and interpret a reading</summary><p>CAD models provided by Dr. R.L Kellogg, Vice President of the <a href="https://sundials.org/">North American Sundial Society (NASS)</a>.</p><p>If you want to learn more about this sundial, check out: <a href="https://www.yorku.ca/science/observatory/sundial/">https://www.yorku.ca/science/observatory/sundial/</a></p><p><b>Reading the display.</b> Civil time is Toronto clock time. The dial is fast if it reads later and slow if it reads earlier. The difference uses the unrounded midpoint, while the displayed time is rounded to the nearest minute. A band width of 2 minutes means the sunlight spans two minutes on the engraved scale. It does not mean the dial is two minutes off. A tolerance of ±5% lets the simulator search up to 5% of the full arc width on each side of centre.</p><p><b>Near the solstices.</b> From June 7 through July 5 and December 15 through January 4, Automatic turns the opening between the two faces toward the Sun. The handwheel follows the Sun’s hour angle about the polar shaft and passes near 0° at solar noon. The ±20% limit allows a reading above or below centre. In this period, a gold strip must have a sustained opening with nearly parallel edges. Isolated triangular patches remain bronze. If no strip qualifies, the display shows a dash.</p>
 <p><b>Automatic</b> uses the left face from January 5 through June 6 and the right face from July 6 through December 14. The limit is ±5% on those dates, except December 7–14 when it widens to ±13%.</p>
 <p><b>Manual</b> lets you choose a limit from 0% to ±50%. Use 0% for centreline readings only. Your limit stays in effect when you change dates. Auto-align and Track Sun follow the same alignment calendar in both modes.</p>
@@ -289,7 +289,26 @@ function update(automatic=false, minute=null){
 el('tolerance').oninput=()=>{manualLimit=Number(el('tolerance').value);update();};
 clock.oninput=()=>{stop();update(track.checked)};
 date.onchange=()=>{stop();outsideDaylight=false;update(track.checked)};
-wheel.oninput=()=>{track.checked=false;update()};
+let wheelFrame=null,wheelTimer=null;
+function finishWheel(){
+ if(wheelTimer===null)return;
+ clearTimeout(wheelTimer);wheelTimer=null;
+ if(wheelFrame!==null){cancelAnimationFrame(wheelFrame);wheelFrame=null;}
+ if(run===null)update();
+}
+wheel.oninput=()=>{
+ track.checked=false;
+ el('reading').textContent=Number(wheel.value).toFixed(2)+'°';
+ // Playback already draws the wheel and refreshes the optics.
+ if(run!==null)return;
+ if(wheelFrame===null)wheelFrame=requestAnimationFrame(()=>{
+  wheelFrame=null;
+  if(run===null&&renderModel)renderModel();
+ });
+ clearTimeout(wheelTimer);
+ wheelTimer=setTimeout(finishWheel,90);
+};
+wheel.onchange=finishWheel;
 el('align').onclick=()=>update(true);
 track.onchange=()=>update(track.checked);
 pathBox.onchange=()=>{if(renderModel)renderModel()};
@@ -307,43 +326,36 @@ el('now').onclick=()=>{
  clock.value=minute;
  update(track.checked);
 };
+let daylightStep=1;
+el('increment').onchange=()=>{daylightStep=Number(el('increment').value);};
 el('play').onclick=()=>{
- if(run !== null){stop();update();return;}
+ if(run !== null){stop();update(track.checked);return;}
  if(!date.value || !date.validity.valid)return;
  const noon=sun(date.value,720);
  let minute=+clock.value;
  if(minute<noon.rise || minute>=noon.set)minute=noon.rise;
  outsideDaylight=false;
  daylightLimits();
+ track.checked=true;
  clock.value=minute;
  update(track.checked,minute);
- let previous=performance.now(), lastOptics=previous, lastAlignment=previous;
- let targetAngle=+wheel.value, movingAngle=targetAngle;
- let wasTracking=track.checked;
+ let previous=performance.now(), startAngle=+wheel.value;
  el('play').textContent='Pause';
  function frame(now){
-  const elapsed=Math.max(0,Math.min(now-previous,100));
-  previous=now;
-  const advance=Math.min(elapsed/100,noon.set-minute);
-  minute+=advance;
-  clock.value=Math.round(minute);
-  solar=sun(date.value,minute);
-  if(track.checked){
-   targetAngle-=advance/4;
-   if(!wasTracking || now-lastAlignment>=1200){
-    targetAngle=align(solar);
-    lastAlignment=now;
-   }
-   movingAngle+=wrap(targetAngle-movingAngle)*(1-Math.exp(-elapsed/100));
-   wheel.value=wrap(movingAngle);
-  }else{movingAngle=targetAngle=+wheel.value;}
-  wasTracking=track.checked;
-  if(minute>=noon.set){stop();update(track.checked,minute);return;}
-  if(now-lastOptics>=300){
-   update(false,minute);
-   lastOptics=now;
+  const next=Math.min(noon.set,minute+daylightStep);
+  const fraction=Math.max(0,Math.min(1,(now-previous)/300));
+  if(fraction>=1){
+   minute=next;
+   clock.value=minute;
+   if(minute>=noon.set){stop();update(track.checked,minute);return;}
+   update(track.checked,minute);
+   startAngle=+wheel.value;
+   previous=now;
   }else{
-   el('clock').textContent=fmt(minute)+(zone?' EDT':' EST');
+   // Keep the 3D motion continuous between exact, whole-minute readings.
+   solar=sun(date.value,minute+(next-minute)*fraction);
+   if(track.checked)wheel.value=wrap(startAngle-(next-minute)*fraction/4);
+   else startAngle=+wheel.value;
    el('reading').textContent=(+wheel.value).toFixed(2)+'°';
    if(renderModel)renderModel();
   }
