@@ -395,7 +395,7 @@ el('play').onclick=()=>{
  run=requestAnimationFrame(frame);
 };
 let renderModel=null;function fallback(){el("zoomPad").hidden=true;el('visitor').disabled=true;el('campus').parentElement.hidden=true;el('fullShadow').parentElement.hidden=true;el('shadows').parentElement.hidden=true;el('path').parentElement.hidden=true;el('model').hidden=true;el('still').hidden=false;el('reset').disabled=true;el('viewhint').textContent='Assembly illustration · the optical close-up is active.';}
-try {const canvas=el('model'),gl=canvas.getContext('webgl2',{antialias:true,stencil:true});if(!gl)fallback();else{
+try {const canvas=el('model'),gl=canvas.getContext('webgl2',{antialias:true,stencil:true});if(!gl)fallback();else{(function startRenderer(gl,canvas){
 const program=gl.createProgram();function shader(kind,code){const sh=gl.createShader(kind);gl.shaderSource(sh,code);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh);}
 shader(gl.VERTEX_SHADER,`#version 300 es
 layout(location=0) in vec3 pos; layout(location=1) in vec3 norm;
@@ -722,6 +722,6 @@ orbit.onpointerup=orbit.onpointercancel=orbit.onlostpointercapture=e=>{
 orbit.onclick=e=>{if(!dragged||e.detail===0)setZoom(homeView.zoom);dragged=false;};
 canvas.parentElement.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(.001*e.deltaY))},{passive:false});
 el('zoomPad').hidden=false;
-}}catch(e){renderModel=null;fallback();console.warn(e);}
+})(gl,canvas);}}catch(e){renderModel=null;fallback();console.warn(e);}
 clock.value=640;update(true);new ResizeObserver(()=>{paintStrip();if(renderModel)renderModel();}).observe(el('strip').parentElement);
 </script></html>
