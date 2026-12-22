@@ -1,6 +1,6 @@
 # York STAIRS Sundial Simulator
 
-[Open the simulator](https://celestialtimekeeper.ca/STAIRS-Sundial/) · [Release history](CHANGELOG.md) · [2027 accuracy study](docs/accuracy-2027.md)
+[Open the simulator](https://celestialtimekeeper.ca/STAIRS-Sundial/) · [Release history](CHANGELOG.md)
 
 Explore how the STAIRS sundial at York University in Toronto tells time. Set a date, turn the gnomon and compare the time indicated by sunlight with Toronto civil time.
 
