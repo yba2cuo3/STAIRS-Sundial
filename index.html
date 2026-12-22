@@ -224,13 +224,13 @@ const mobileGraphics=(()=>{
  // Mobile Performance V2. The next display frame measures render delay
  // independently of how frequently the user moves a finger.
  let dragLevel=0,misses=0,quick=0,frameId=null,probe=null,idle=null;
- let active=false,needsBand=false,settling=false;
+ let active=false,needsBand=false,settling=false,timePending=false;
  function clearDrag(){
    clearTimeout(idle);
    if(frameId!==null)cancelAnimationFrame(frameId);
    if(probe!==null)cancelAnimationFrame(probe);
    frameId=probe=idle=null;
-   active=needsBand=settling=mobilePreview=previewDrawn=false;
+   active=needsBand=settling=mobilePreview=previewDrawn=timePending=false;
    dragLevel=misses=quick=0;
  }
  function queue(){
@@ -240,21 +240,24 @@ const mobileGraphics=(()=>{
    if(!active||settling)return;
    settling=true;clearTimeout(idle);queue();
  }
- function move(wheelMoved){
+ function move(wheelMoved,timeMoved=false){
    // Play daylight already redraws on its own animation frame.
    if(run!==null)return;
    active=true;settling=false;
-   needsBand=needsBand||wheelMoved;
+   if(wheelMoved||timeMoved){needsBand=true;timePending=timeMoved;}
    clearTimeout(idle);
    queue();
  }
  function paintDrag(now){
    frameId=null;
    if(run!==null){clearDrag();return;}
+   // Apply the latest Civil Time input even if released before the first frame.
+   const followTime=timePending&&track.checked;
+   timePending=false;
    if(settling){
      const fullBand=previewDrawn||needsBand;
      clearDrag();
-     if(fullBand)update();
+     if(fullBand)update(followTime);
      else if(renderModel)renderModel();
      return;
    }
@@ -269,7 +272,7 @@ const mobileGraphics=(()=>{
    });
    if(needsBand){
      needsBand=false;mobilePreview=true;
-     try{update()}finally{mobilePreview=false}
+     try{update(followTime)}finally{mobilePreview=false}
      // Remember to rebuild the full mask when the gesture ends.
      previewDrawn=true;
    }else if(renderModel)renderModel();
@@ -378,7 +381,15 @@ function update(automatic=false, minute=null){
  paintStrip();if(typeof renderModel==='function')renderModel();
 }
 el('tolerance').oninput=()=>{manualLimit=Number(el('tolerance').value);update();};
-clock.oninput=()=>{stop();update(track.checked)};
+if(mobileGraphics){
+ clock.oninput=()=>{
+   stop();
+   el('clock').textContent=fmt(+clock.value)+(zone?' EDT':' EST');
+   mobileGraphics.move(false,true);
+ };
+ for(const evt of ['pointerup','pointercancel','lostpointercapture','touchend','touchcancel','blur','change'])
+   clock.addEventListener(evt,mobileGraphics.settle);
+}else clock.oninput=()=>{stop();update(track.checked)};
 date.onchange=()=>{stop();outsideDaylight=false;update(track.checked)};
 let wheelFrame=null, wheelDuringPlay=false;
 function flushWheel(){
