@@ -5,6 +5,19 @@ This log records user-visible changes by release. GitHub’s commit history cont
 ## Unreleased
 
 <!-- Add changes here under Added, Changed or Fixed. On release, move them under the new version and date. -->
+tion and above the previous release.
+## [1.0.1] - 2026-12-28
+
+### Changed
+- Changed the 3D sunlight path and directional arrow
+  from gold to bright red.
+- Increased sunlight path thickness to improve
+  visibility during daylight animation.
+
+### Notes
+- No changes to solar position calculations.
+- No changes to optical geometry or reading accuracy.
+- No changes to simulator controls or functionality.
 
 ## v1.0.0 — Initial public release
 
