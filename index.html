@@ -339,9 +339,16 @@ function sunlightPath(solar,band,z){
  const towardSun=[-sh*cd,-ch*cd,sd];
  const at=meters=>hit.map((v,i)=>v+(dist/cd+meters)*towardSun[i]);
  // One straight ray, extended four feet from the previous gnomon endpoint.
- const vertices=[...at(1.2192),...hit];
+ const start=at(1.2192),vertices=[];
  // A small solid cone points down the incoming ray toward the slit.
  const tip=at(.69),base=at(.81),u=[ch,-sh,0],v=[sh*sd,ch*sd,cd];
+ // A narrow tube keeps the ray visible on devices limited to one-pixel lines.
+ const rim=(point,a)=>point.map((x,i)=>x+.008*(u[i]*Math.cos(a)+v[i]*Math.sin(a)));
+ for(let i=0;i<12;i++){
+  const a=i*Math.PI/6,b=(i+1)*Math.PI/6;
+  const A=rim(start,a),B=rim(start,b),C=rim(hit,a),D=rim(hit,b);
+  vertices.push(...A,...C,...B,...B,...C,...D,...start,...A,...B,...hit,...D,...C);
+ }
  const edge=a=>base.map((x,i)=>x+.039*(u[i]*Math.cos(a)+v[i]*Math.sin(a)));
  for(let i=0;i<16;i++){
   const a=edge(i*Math.PI/8),b=edge((i+1)*Math.PI/8);
@@ -578,6 +585,7 @@ void main(){
   float fade=smoothstep(25.,62.,r)*smoothstep(-.075,-.023,dir.z);
   result=vec4(mix(groundColor,horizon,fade)*shade(),1.);return;
  }
+ if(bandPaint==2){result=vec4(paint,1.);return;}
  if(shadowPass==1){result=vec4(1.);return;}vec3 N=normalize(n),l=normalize(sunlight);float d=max(dot(N,l),0.),s=pow(max(0.,dot(N,normalize(l+eye))),32.);float slit=0.;if(bandPaint==1 && dot(normalize(n),eye)>0. && abs(length(localP.xy)-1.2192)<.003){float m=738.+degrees(atan(localP.x,localP.y))*4.;float u=(m-firstMin)/70.;if(u>=0.&&u<=1.){slit=texture(bandMap,vec2(u,clamp(.5-localP.z/0.17779998983999998,0.,1.))).r;}}result=vec4(pow(paint,vec3(.75))*(.64+.55*d)+vec3(.22*s),1.);float surfaceShade=shade();if(foundationVisitor==1)surfaceShade=min(surfaceShade,visitorShade());result.rgb=mix(result.rgb*surfaceShade,vec3(1.,.87,.56),slit);}`);
 gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
 const loc=n=>gl.getUniformLocation(program,n),flt=(n,x)=>gl.uniform1f(loc(n),x),vec=(n,x)=>gl.uniform3fv(loc(n),x);
@@ -814,7 +822,7 @@ gl.uniform1i(loc('campusView'),Number(campus));
   drawPart(part,daylight&&dialSurface);
  }
  if(showWoman)drawVisitor(1);
- if(pathBox.checked&&pathEnds){gl.uniform1i(loc('receiveShadow'),0);gl.uniform1i(loc('bandPaint'),0);flt('origin',frame.translation[2]);flt('rotor',0);flt('tilt',tip);vec('paint',[.95,.58,.05]);gl.bindVertexArray(rayVAO);gl.bindBuffer(gl.ARRAY_BUFFER,rayBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pathEnds),gl.DYNAMIC_DRAW);gl.vertexAttrib3f(1,0,0,1);gl.drawArrays(gl.LINES,0,2);gl.drawArrays(gl.TRIANGLES,2,pathEnds.length/3-2);}}
+ if(pathBox.checked&&pathEnds){gl.uniform1i(loc('receiveShadow'),0);gl.uniform1i(loc('bandPaint'),2);flt('origin',frame.translation[2]);flt('rotor',0);flt('tilt',tip);vec('paint',[1,.045,.045]);gl.bindVertexArray(rayVAO);gl.bindBuffer(gl.ARRAY_BUFFER,rayBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pathEnds),gl.DYNAMIC_DRAW);gl.vertexAttrib3f(1,0,0,1);gl.drawArrays(gl.TRIANGLES,0,pathEnds.length/3);gl.uniform1i(loc('bandPaint'),0);}}
 const rayVAO=gl.createVertexArray(),rayBuf=gl.createBuffer();gl.bindVertexArray(rayVAO);gl.bindBuffer(gl.ARRAY_BUFFER,rayBuf);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
  texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  let uploaded=-1;renderModel=()=>{if(uploaded!==bandVersion){gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,slitMask);uploaded=bandVersion;}draw();};
