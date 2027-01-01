@@ -5,19 +5,30 @@ This log records user-visible changes by release. GitHub’s commit history cont
 ## Unreleased
 
 <!-- Add changes here under Added, Changed or Fixed. On release, move them under the new version and date. -->
-tion and above the previous release.
-## [1.0.1] - 2026-12-28
 
-### Changed
-- Changed the 3D sunlight path and directional arrow
-  from gold to bright red.
-- Increased sunlight path thickness to improve
-  visibility during daylight animation.
+## v1.0.2 — 2027-01-01
+
+### Fixed
+
+- Restored blurred and partially transparent foliage throughout the York campus panorama.
+- Sharpened the stadium, floodlights and surrounding trees.
+- Corrected patchy areas of lawn near the observatory.
+
+### Added
+
+- The simulator version now appears beside the location beneath the page title.
 
 ### Notes
-- No changes to solar position calculations.
-- No changes to optical geometry or reading accuracy.
-- No changes to simulator controls or functionality.
+
+- The campus orientation and default viewing position remain unchanged.
+- All existing mobile performance optimizations remain in place. The higher-quality panorama adds about 0.93 MB to the standalone HTML file.
+- The astronomical calculations, optical geometry and reading accuracy remain unchanged.
+
+## v1.0.1 — 2026-12-29
+
+### Changed
+
+- Made the 3D light path thicker and changed both the path and its arrow from gold to bright red so they are easier to follow during daylight playback.
 
 ## v1.0.0 — Initial public release
 
@@ -33,4 +44,4 @@ First numbered release following development of the simulator. Earlier developme
 
 ### Reading limitations
 
-Some settings produce no qualifying reading.
+Some settings produce no qualifying reading. See the [2027 simulation study](docs/accuracy-2027.md) for dates, test conditions and measured errors.
